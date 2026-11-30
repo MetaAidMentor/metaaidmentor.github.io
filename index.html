@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetaAid Services</title>
+  <meta name="description" content="تعلّم البحث العلمي وأنت تعمل في بحث حقيقي: تدريب على المراجعات المنهجية والتحليل التلوي مع إشراف حتى النشر.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MetaAid Services">
+  <meta property="og:description" content="تعلّم البحث العلمي وأنت تعمل في بحث حقيقي: تدريب على المراجعات المنهجية والتحليل التلوي مع إشراف حتى النشر.">
+  <meta property="og:locale" content="ar_AR">
+  <meta name="theme-color" content="#f0ebd8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 15 8 8 15 1 8Z' fill='%230d1321'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <style>
+  :root {
+    --bg: #f0ebd8;
+    --fg: #0d1321;
+    --muted: #3e5c76;
+    --soft: #748cab;
+    --panel: #f6f2e3;
+    --rule: #d3ccb3;
+    --sel: #e7e0c8;
+    --ink-bg: #1d2d44;
+    --ink-fg: #f0ebd8;
+    --ink-muted: #b4c2d6;
+    --ink-rule: #3e5c76;
+    --btn-bg: #1d2d44;
+    --btn-fg: #f0ebd8;
+    --btn-top: #2d476a; --btn-bot: #1d2d44; --btn-edge: #131f31; --btn-glow: rgba(29, 45, 68, .34);
+    --line-bg: #fffdf6; --line-fg: #0d1321; --line-lip: #e2dbc4; --line-edge: #cfc8ae;
+    --bad: #9e2a2b; --bad-soft: #f4dfd6; --ok-soft: #dde6e4;
+    --font-text: "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --t1: 12px; --t2: 13.5px; --t3: 15.5px; --t4: 17px; --t5: 20px; --t6: 24px; --t7: 30px; --t8: 40px; --t9: 56px;
+    --r2: 6px; --r3: 10px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1321; --fg: #f0ebd8; --muted: #a9b9cf; --soft: #748cab;
+      --panel: #121b2e; --rule: #293a55; --sel: #1a2740;
+      --ink-bg: #1d2d44; --ink-fg: #f0ebd8; --ink-muted: #b4c2d6; --ink-rule: #3e5c76;
+      --btn-bg: #f0ebd8; --btn-fg: #0d1321;
+      --btn-top: #fbf8ee; --btn-bot: #e4dcc2; --btn-edge: #b9b092; --btn-glow: rgba(0, 0, 0, .45);
+      --line-bg: #1d2d44; --line-fg: #f0ebd8; --line-lip: #131f31; --line-edge: #3e5c76;
+      --bad: #e58a80; --bad-soft: #3a2024; --ok-soft: #1c3038;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1321; --fg: #f0ebd8; --muted: #a9b9cf; --soft: #748cab;
+    --panel: #121b2e; --rule: #293a55; --sel: #1a2740;
+    --ink-bg: #1d2d44; --ink-fg: #f0ebd8; --ink-muted: #b4c2d6; --ink-rule: #3e5c76;
+    --btn-bg: #f0ebd8; --btn-fg: #0d1321;
+    --btn-top: #fbf8ee; --btn-bot: #e4dcc2; --btn-edge: #b9b092; --btn-glow: rgba(0, 0, 0, .45);
+    --line-bg: #1d2d44; --line-fg: #f0ebd8; --line-lip: #131f31; --line-edge: #3e5c76;
+    --bad: #e58a80; --bad-soft: #3a2024; --ok-soft: #1c3038;
+    color-scheme: dark;
+  }
+
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-text); font-size: var(--t3); line-height: 1.7; margin: 0; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p, ul, dl, dd, blockquote { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--soft); outline-offset: 2px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .wrap {
+    max-width: 1120px; margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 22px;
+    font-size: var(--t3); font-weight: 600; line-height: 1.25; text-decoration: none; border-radius: 10px;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .26s var(--ease), box-shadow .26s var(--ease), border-color .2s ease;
+  }
+  .btn .arr { display: inline-block; font-family: var(--font-mono); line-height: 1; transition: transform .26s var(--ease); }
+  .btn:hover .arr { transform: translateX(-4px); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn-solid {
+    background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bot) 100%); color: var(--btn-fg); border-color: var(--btn-edge);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, .22), inset 0 -1px 0 0 rgba(0, 0, 0, .25), 0 4px 12px -2px var(--btn-glow), 0 2px 4px -1px rgba(13, 19, 33, .1);
+  }
+  .btn-solid:hover { box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, .3), 0 10px 20px -4px var(--btn-glow), 0 4px 8px -2px rgba(13, 19, 33, .14); }
+  .btn-solid:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, .28); }
+  .btn-ghost {
+    background: var(--line-bg); color: var(--line-fg); border-color: var(--line-edge);
+    box-shadow: inset 0 -2px 0 0 var(--line-lip), 0 2px 5px -1px rgba(13, 19, 33, .07);
+  }
+  .btn-ghost:hover { border-color: var(--fg); box-shadow: inset 0 -2px 0 0 var(--line-lip), 0 8px 16px -4px rgba(13, 19, 33, .14); }
+  .btn-ink {
+    background: #fffdf6; color: #1d2d44; border-color: #0d1321;
+    box-shadow: inset 0 -2px 0 0 #d9d2ba, 0 4px 12px -2px rgba(0, 0, 0, .35);
+  }
+  .btn-ink:hover { box-shadow: inset 0 -2px 0 0 #d9d2ba, 0 10px 20px -4px rgba(0, 0, 0, .45); }
+  .btn-sm { padding: 8px 14px; font-size: var(--t2); }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 26px; animation: up .7s var(--ease) .14s backwards; }
+  .btn-block { width: 100%; }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+
+  .top { border-bottom: 1px solid var(--rule); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: var(--t4); direction: ltr; }
+  .brand svg { width: 15px; height: 15px; }
+  .nav { display: flex; align-items: center; gap: 22px; font-size: var(--t2); font-weight: 500; }
+  .nav span { color: var(--muted); }
+  .nav .here { color: var(--fg); font-weight: 600; }
+  .nav .btn { padding: 8px 14px; font-size: var(--t2); white-space: nowrap; }
+  .nav a.plain { color: var(--muted); text-decoration: none; }
+  .nav a.plain:hover, .nav a.plain.here { color: var(--fg); }
+
+  .flow { padding-block: 40px 72px; }
+  .flow h2 { font-size: var(--t7); font-weight: 600; line-height: 1.3; }
+  .flow .lead { font-size: var(--t4); margin-top: 10px; }
+  .kicker { display: block; font-size: var(--t2); font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .stepper { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 34px; }
+  .stepper::before { content: ""; position: absolute; top: 9px; right: 10%; left: 10%; height: 1.5px; background: var(--rule); }
+  .stepper div { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--t2); color: var(--muted); text-align: center; }
+  .stepper i { width: 14px; height: 14px; margin-top: 2px; background: var(--bg); border: 1.5px solid var(--muted); display: block; transition: transform .4s cubic-bezier(.3, 1.8, .4, 1); }
+  .stepper div:last-child i { transform: rotate(45deg); }
+  .stepper .done i { background: var(--fg); border-color: var(--fg); }
+  .stepper .now { color: var(--fg); font-weight: 600; }
+  .stepper .now i { border-color: var(--fg); box-shadow: 0 0 0 4px var(--sel); animation: pop .5s cubic-bezier(.3, 1.9, .4, 1) .15s backwards; }
+  .formcard { margin-top: 24px; padding: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 22px; animation: up .6s var(--ease) backwards; }
+  .f { display: flex; flex-direction: column; gap: 7px; min-width: 0; border: 0; margin: 0; padding: 0; }
+  .f.full { grid-column: 1 / -1; }
+  .f > label, .f legend { font-weight: 600; font-size: var(--t3); padding: 0; }
+  .f input[type=text], .f select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: var(--r2); padding: 11px 12px; width: 100%; }
+  .f input[type=file] { width: 100%; max-width: 100%; min-width: 0; font: inherit; }
+  .f input[type=text]:focus, .f select:focus { border-color: var(--fg); outline: none; box-shadow: 0 0 0 3px var(--sel); }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts label { position: relative; }
+  .opts input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
+  .opts span { display: inline-block; padding: 8px 15px; border: 1px solid var(--line-edge); border-radius: var(--r2); background: var(--line-bg); color: var(--line-fg); font-size: var(--t2); box-shadow: inset 0 -2px 0 0 var(--line-lip); transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .2s, background .2s; }
+  .opts label:hover span { transform: translateY(-1px); box-shadow: inset 0 -2px 0 0 var(--line-lip), 0 4px 10px -3px rgba(13, 19, 33, .14); }
+  .opts input:checked + span { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); font-weight: 600; box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, .2), inset 0 -2px 0 0 rgba(0, 0, 0, .2); }
+  .opts input:focus-visible + span { outline: 2px solid var(--soft); outline-offset: 2px; }
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: var(--t3); padding-top: 14px; border-top: 1px solid var(--rule); }
+  .agree input { margin-top: 6px; width: 17px; height: 17px; flex: none; accent-color: var(--btn-bg); }
+  .err { color: var(--bad); font-size: var(--t2); margin-bottom: 10px; }
+  .hint { font-size: var(--t2); color: var(--muted); }
+  .notes { display: flex; flex-direction: column; gap: 10px; margin-block: 22px 26px; }
+  .note { border-radius: var(--r2); border-inline-start: 3px solid var(--soft); background: var(--sel); padding: 12px 16px; font-size: var(--t3); }
+  .note.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .note.ok { background: var(--ok-soft); }
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+  .proj { padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; transition: transform .26s var(--ease), box-shadow .26s var(--ease); animation: up .55s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+  .proj:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -10px rgba(13, 19, 33, .2); }
+  .proj.solo { grid-column: 1 / -1; border: 1.5px solid var(--fg); }
+  .proj .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .proj h3 { font-size: var(--t5); font-weight: 600; line-height: 1.4; }
+  .proj .code { font-family: var(--font-mono); font-size: var(--t2); color: var(--muted); direction: ltr; }
+  .proj dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; font-size: var(--t2); }
+  .proj dt { color: var(--muted); }
+  .seats { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .seats i { width: 11px; height: 11px; border: 1.5px solid var(--fg); display: block; animation: pop .35s cubic-bezier(.3, 1.9, .4, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms + var(--k, 0) * 40ms + 200ms); }
+  .seats i.t { background: var(--fg); }
+  .seats span { font-size: var(--t2); color: var(--muted); margin-inline-start: 8px; }
+  .tag { font-size: var(--t1); font-weight: 600; padding: 2px 8px; background: var(--bad-soft); color: var(--bad); border-radius: var(--r2); }
+  .proj-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .flow h3.sub { font-size: var(--t5); font-weight: 600; margin-top: 34px; }
+  .flow .back { display: inline-block; margin-top: 26px; font-size: var(--t2); }
+
+  .paygrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 22px; }
+  .sheet { padding: 24px; min-width: 0; animation: up .55s var(--ease) backwards; }
+  .paygrid > :nth-child(2) { animation-delay: .1s; }
+  .sheet h3 { font-size: var(--t5); font-weight: 600; line-height: 1.4; }
+  .terms .agree { padding-block: 10px; }
+  .terms .agree:first-child { border-top: 0; }
+  .amount-big { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 44px; line-height: 1.15; }
+  .amount-big small { font-family: var(--font-text); font-size: var(--t5); font-weight: 600; margin-inline-start: 8px; }
+  .ref { font-family: var(--font-mono); font-size: 30px; font-weight: 500; letter-spacing: .04em; direction: ltr; text-align: center; padding: 14px; margin-block: 10px; background: var(--sel); border-radius: var(--r2); animation: pop .5s cubic-bezier(.3, 1.6, .4, 1) .25s backwards; }
+  .kv { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 14px; align-items: center; margin-top: 14px; }
+  .kv > * { padding-block: 11px; border-top: 1px solid var(--rule); }
+  .kv dt { color: var(--muted); font-size: var(--t2); }
+  .kv dd { font-weight: 600; overflow-wrap: anywhere; }
+  .kv dd.mono { direction: ltr; text-align: end; }
+  .copy { font: inherit; font-size: var(--t1); font-weight: 500; padding: 6px 12px; cursor: pointer; border-radius: var(--r2); background: var(--line-bg); color: var(--line-fg); border: 1px solid var(--line-edge); box-shadow: inset 0 -2px 0 0 var(--line-lip); transition: transform .22s var(--ease); }
+  .copy:hover { transform: translateY(-1px); }
+  .copy:active { transform: scale(.97); }
+  .fbmsg { white-space: pre-wrap; font: inherit; margin: 8px 0; user-select: all; }
+  .journey { list-style: none; margin: 20px 0 0; padding: 0; position: relative; }
+  .journey::before { content: ""; position: absolute; top: 14px; bottom: 14px; right: 6px; width: 1.5px; background: var(--rule); }
+  .journey li { position: relative; padding: 8px 32px 14px 0; animation: up .5s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
+  .journey li::before { content: ""; position: absolute; right: 0; top: 15px; width: 13px; height: 13px; background: var(--panel); border: 1.5px solid var(--muted); }
+  .journey li.d::before { background: var(--fg); border-color: var(--fg); }
+  .journey li.now::before { border-color: var(--fg); box-shadow: 0 0 0 4px var(--sel); }
+  .journey li.last::before { transform: rotate(45deg); border-color: var(--fg); }
+  .journey b { display: block; font-weight: 600; }
+  .journey span { color: var(--muted); font-size: var(--t2); }
+
+  .wa-pill { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: max(20px, env(safe-area-inset-left, 0px)); z-index: 20; border-radius: 999px; animation: up .6s var(--ease) .9s backwards; }
+  .wa-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .25); flex: none; }
+  .wa-pop { position: fixed; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); left: max(20px, env(safe-area-inset-left, 0px)); z-index: 20; max-width: min(320px, calc(100vw - 40px)); padding: 14px; font-size: var(--t2); background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r3); box-shadow: 0 12px 30px -10px rgba(13, 19, 33, .35); animation: up .3s var(--ease) backwards; }
+  @media (max-width: 480px) { .wa-pill .lbl { display: none; } .wa-pill { padding: 14px; } }
+  @media (max-width: 860px) { .paygrid { grid-template-columns: minmax(0, 1fr); } .sheet { padding: 18px; }
+    .formcard, .projects { grid-template-columns: minmax(0, 1fr); } .formcard { padding: 18px; } .stepper div { font-size: var(--t1); } }
+
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 48px; align-items: center; padding-block: 56px 48px; }
+  .eyebrow { font-size: var(--t2); font-weight: 600; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--soft); }
+  h1 { font-size: clamp(32px, 5vw, var(--t9)); line-height: 1.22; font-weight: 600; text-wrap: balance; letter-spacing: -.01em; }
+  .lead { margin-top: 20px; color: var(--muted); max-width: 52ch; font-size: var(--t4); }
+
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r3); }
+  .consult { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .consult-head { display: flex; gap: 14px; align-items: center; }
+  .figure { width: 104px; flex: none; --hairline-hi: var(--fg); --hairline-mid: var(--soft); --hairline-edge: var(--muted); --hairline-plate: var(--panel); }
+  .consult h2 { font-size: var(--t5); font-weight: 600; line-height: 1.4; }
+  .consult p { color: var(--muted); font-size: var(--t2); }
+  .facts { border-top: 1px solid var(--rule); }
+  .facts div { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; border-bottom: 1px solid var(--rule); font-size: var(--t2); }
+  .facts dt { color: var(--muted); }
+  .facts dd { font-weight: 600; text-align: start; }
+  .consult small { color: var(--muted); font-size: var(--t1); text-align: center; }
+
+  .section { padding-block: 0 56px; }
+  .pk { padding: 8px; }
+  .pk-head { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; padding: 14px 16px 18px; }
+  .pk-head h2 { font-size: var(--t6); font-weight: 600; line-height: 1.3; }
+  .pk-head p { color: var(--muted); font-size: var(--t2); margin-top: 2px; }
+
+  .seg { position: relative; display: inline-flex; padding: 4px; background: var(--sel); border-radius: 999px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { position: relative; z-index: 1; padding: 6px 16px; font-size: var(--t2); font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 999px; white-space: nowrap; transition: color .2s ease; }
+  .seg input:checked + label { color: var(--btn-fg); }
+  .seg input:focus-visible + label { outline: 2px solid var(--soft); outline-offset: 2px; }
+  .seg-thumb { position: absolute; top: 4px; left: 0; height: calc(100% - 8px); border-radius: 999px; background: var(--btn-bg); transition: transform .34s cubic-bezier(.3, 1.35, .45, 1), width .3s ease; }
+  .seg-wrap { display: flex; align-items: center; gap: 10px; font-size: var(--t2); color: var(--muted); }
+
+  .pk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 8px; align-items: stretch; }
+
+  .plot { position: relative; padding: 8px 8px 14px; min-width: 0; display: flex; flex-direction: column; }
+  .row-ind { position: absolute; inset-inline: 8px; top: 0; height: 0; background: var(--sel); border-radius: var(--r2); transition: transform .34s cubic-bezier(.3, 1.3, .45, 1), height .2s ease; }
+  .prow {
+    position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr) 104px; align-items: stretch; gap: 0;
+    width: 100%; padding: 0 10px; background: none; border: 0; text-align: start; cursor: pointer; border-radius: var(--r2);
+  }
+  .prow.static { cursor: default; }
+  .pname { display: flex; flex-direction: column; justify-content: center; padding-block: 16px; line-height: 1.45; }
+  .pname b { font-size: var(--t4); font-weight: 600; }
+  .pname small { font-size: var(--t1); color: var(--muted); }
+  .ptrack { position: relative; margin-inline: 16px; }
+  .ptrack::after { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: calc(6 / 7 * 100%); border-inline-start: 1px dashed var(--soft); }
+  .ci { position: absolute; top: 50%; inset-inline-start: 0; width: calc(var(--end) / 7 * 100%); height: 1.5px; margin-top: -.75px; background: var(--muted); }
+  .ci::before { content: ""; position: absolute; inset-inline-start: 0; top: -4px; height: 9.5px; border-inline-start: 1.5px solid var(--muted); }
+  .sq { position: absolute; top: 50%; inset-inline-start: calc(var(--end) / 7 * 100%); width: var(--s); height: var(--s); margin-top: calc(var(--s) / -2); margin-inline-start: calc(var(--s) / -2); background: var(--muted); z-index: 1; transition: transform .4s cubic-bezier(.3, 1.8, .4, 1), background .2s ease; }
+  .prow[aria-selected="true"] .sq { background: var(--fg); transform: scale(1.25); }
+  .prow[aria-selected="true"] .ci, .prow[aria-selected="true"] .ci::before { background: var(--fg); border-color: var(--fg); }
+  .dm { position: absolute; top: 50%; inset-inline-start: calc(6 / 7 * 100%); width: 18px; height: 18px; margin-top: -9px; margin-inline-start: -9px; background: var(--fg); transform: rotate(45deg) scale(.82, .82); z-index: 1; }
+  .pprice { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; line-height: 1.3; }
+  .pprice .amount { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--t5); font-weight: 500; direction: ltr; }
+  .pprice .unit { font-size: var(--t1); color: var(--muted); }
+  .prow.static { border-top: 1px solid var(--rule); border-radius: 0; margin-top: 4px; }
+  .prow.static .pname b { font-size: var(--t3); }
+  .axis { display: grid; grid-template-columns: 132px minmax(0, 1fr) 104px; padding: 0 10px; border-top: 1px solid var(--fg); }
+  .ticks { grid-column: 2; margin-inline: 16px; display: flex; justify-content: space-between; padding-top: 0; }
+  .tick { width: 0; display: flex; flex-direction: column; align-items: center; white-space: nowrap; font-size: var(--t1); color: var(--muted); }
+  .tick::before { content: ""; height: 6px; border-inline-start: 1px solid var(--fg); margin-bottom: 4px; }
+  .tick .n { display: none; font-family: var(--font-mono); }
+  .tick.pub { color: var(--fg); font-weight: 600; }
+  .plot-cap { margin-top: auto; padding: 18px 10px 0; font-size: var(--t2); color: var(--muted); max-width: 58ch; }
+  .legend { display: none; padding: 12px 10px 0; font-size: var(--t1); color: var(--muted); gap: 4px 14px; flex-wrap: wrap; }
+  .legend b { font-family: var(--font-mono); font-weight: 500; color: var(--fg); margin-inline-end: 4px; }
+
+  .detail-wrap { background: var(--ink-bg); color: var(--ink-fg); border-radius: var(--r3); padding: 26px 24px 24px; min-width: 0; display: flex; }
+  .detail { display: flex; flex-direction: column; gap: 16px; width: 100%; animation: rise .32s cubic-bezier(.2, .8, .3, 1); }
+  @keyframes rise { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .badge { align-self: flex-start; font-size: var(--t1); font-weight: 600; padding: 3px 9px; border: 1px solid var(--ink-rule); border-radius: var(--r2); color: var(--ink-muted); }
+  .detail h3 { font-size: var(--t6); font-weight: 600; line-height: 1.35; }
+  .big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .big .amount { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: clamp(52px, 7vw, 72px); font-weight: 400; line-height: 1; letter-spacing: -.03em; direction: ltr; }
+  .big .unit { font-size: var(--t5); font-weight: 600; }
+  .big .per { font-size: var(--t2); color: var(--ink-muted); }
+  .pay { font-size: var(--t2); color: var(--ink-muted); margin-top: -6px; }
+  .pay strong { color: var(--ink-fg); font-weight: 600; }
+  .checks { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--ink-rule); font-size: var(--t3); line-height: 1.55; }
+  .checks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .checks svg { width: 16px; height: 16px; margin-top: .3em; color: var(--ink-muted); }
+  .checks li.no { color: var(--ink-muted); }
+  .fine { font-size: var(--t2); color: var(--ink-muted); }
+  .detail .btn { margin-top: auto; }
+  .rate-note { padding: 12px 16px 6px; font-size: var(--t1); color: var(--muted); min-height: 1px; }
+
+  .sv-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 48px; align-items: start; }
+  .sv-head h2 { font-size: var(--t7); font-weight: 600; line-height: 1.3; }
+  .sv-head p { color: var(--muted); margin-top: 10px; max-width: 34ch; }
+  .sv { border-top: 1px solid var(--fg); }
+  .sv li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding-block: 16px; border-bottom: 1px solid var(--rule); }
+  .sv h3 { font-size: var(--t4); font-weight: 600; line-height: 1.5; }
+  .sv p { color: var(--muted); font-size: var(--t2); margin: 0; max-width: 56ch; }
+  .sv a { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t2); font-weight: 600; text-decoration: none; white-space: nowrap; padding: 6px 0; border-bottom: 1px solid var(--soft); }
+  .sv a svg { width: 13px; height: 13px; }
+  blockquote { margin-top: 18px; padding: 10px 16px; border-inline-start: 3px solid var(--soft); color: var(--muted); font-size: var(--t2); }
+
+  .guide { border: 1px dashed var(--rule); border-radius: var(--r3); padding: 20px; }
+  .guide select { font: inherit; padding: 7px 10px; border: 1px solid var(--rule); border-radius: var(--r2); background: var(--bg); color: var(--fg); }
+
+  footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--t2); }
+  footer .wrap { display: flex; gap: 8px 24px; justify-content: space-between; flex-wrap: wrap; padding-block: 22px 34px; }
+
+  @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @keyframes pop { from { transform: scale(0); } }
+  @keyframes drop { from { clip-path: inset(0 0 100% 0); } }
+  @keyframes land { from { transform: rotate(45deg) scale(0); } 55% { transform: rotate(45deg) scale(1.05); } }
+  .hero h1 { animation: up .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .hero .lead { animation: up .7s cubic-bezier(.2, .8, .2, 1) .09s backwards; }
+  .hero .consult { animation: up .7s cubic-bezier(.2, .8, .2, 1) .18s backwards; }
+  .ci { transform-origin: right center; }
+  .pk.draw .ci { animation: grow .75s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .pk.draw .sq { animation: pop .5s cubic-bezier(.3, 1.9, .4, 1) backwards; }
+  .pk.draw #tab-t1 .ci { animation-delay: .1s; }  .pk.draw #tab-t1 .sq { animation-delay: .55s; }
+  .pk.draw #tab-t2 .ci { animation-delay: .25s; } .pk.draw #tab-t2 .sq { animation-delay: .8s; }
+  .pk.draw #tab-t3 .ci { animation-delay: .4s; }  .pk.draw #tab-t3 .sq { animation-delay: 1s; }
+  .pk.draw .ptrack::after { animation: drop .14s linear backwards; }
+  .pk.draw #tab-t1 .ptrack::after { animation-delay: 1.15s; }
+  .pk.draw #tab-t2 .ptrack::after { animation-delay: 1.29s; }
+  .pk.draw #tab-t3 .ptrack::after { animation-delay: 1.43s; }
+  .pk.draw .static .ptrack::after { animation-delay: 1.57s; }
+  .pk.draw .dm { animation: land .6s cubic-bezier(.3, 1.6, .4, 1) 1.7s backwards; }
+  .pk.draw .detail-wrap { animation: up .7s cubic-bezier(.2, .8, .2, 1) .2s backwards; }
+  .prow:not(.static):hover .sq { transform: scale(1.18); }
+  .prow[aria-selected="true"]:hover .sq { transform: scale(1.3); }
+  .btn svg, .sv a svg { transition: transform .22s cubic-bezier(.3, 1.4, .5, 1); }
+  .btn:hover svg, .sv a:hover svg { transform: translate(-2px, -2px); }
+  .sv li h3 { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .sv li:hover h3 { transform: translateX(-6px); }
+  .sv.in li { animation: up .55s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+  .designs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; direction: ltr; justify-content: flex-end; }
+  .designs span { font-family: var(--font-mono); font-size: var(--t1); padding: 3px 8px; border: 1px solid var(--rule); border-radius: var(--r2); color: var(--muted); }
+
+  .plot-box { container-type: inline-size; min-width: 0; display: flex; }
+  .plot-box .plot { flex: 1; }
+  @container (max-width: 640px) {
+    .tick .t { display: none; }
+    .tick .n { display: block; }
+    .legend { display: flex; }
+  }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 36px 32px; }
+    .pk-grid { grid-template-columns: minmax(0, 1fr); }
+    .sv-head { grid-template-columns: minmax(0, 1fr); }
+    .nav span { display: none; }
+  }
+  @media (max-width: 640px) {
+    .prow { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 10px 4px; }
+    .prow .pname { padding-block: 0; }
+    .prow .pprice { grid-column: 2; grid-row: 1; }
+    .prow .ptrack { grid-column: 1 / -1; grid-row: 2; height: 34px; }
+    .prow.static { padding-top: 10px; }
+    .axis { grid-template-columns: minmax(0, 1fr); padding-inline: 10px; }
+    .ticks { grid-column: 1; }
+    .ptrack, .ticks { margin-inline: 14px; }
+    .pname b { font-size: var(--t3); }
+    .pprice .amount { font-size: var(--t4); }
+    .pk-head { padding-inline: 10px; }
+    .detail-wrap { padding: 22px 18px 18px; }
+    .sv li { grid-template-columns: minmax(0, 1fr); }
+    .sv a { justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seg-thumb, .row-ind, .sq, .btn, .seg label, .btn svg, .sv a svg, .sv li h3 { transition: none; }
+    *, *::before, *::after { animation: none !important; }
+  }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M10.5 11.5 4.5 5.5M4.5 10.5v-5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+</svg>
+
+<div dir="rtl" lang="ar">
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="var(--fg)"/></svg>
+      <span>MetaAid</span>
+    </div>
+    <nav class="nav" aria-label="التنقل">
+      <a class="plain here" href="#services">الخدمات</a>
+      <span>كيف نعمل</span>
+      <span>افحص بحثك</span>
+      <a class="btn btn-solid" href="https://calendly.com/metaaidmentor/30min" target="_blank" rel="noopener">احجز استشارة</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div data-view="services">
+  <div id="activeBookingBanner" class="wrap" hidden style="padding-top:16px">
+    <div class="note ok" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span>لديك طلب حجز مسجّل برمز <strong class="mono" id="activeBookingRef"></strong></span>
+      <a class="btn btn-solid btn-sm" href="#done">متابعة حالة الحجز ورابط الجروب <span class="arr">←</span></a>
+    </div>
+  </div>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>تتعلّم البحث العلمي وأنت تعمل في بحث حقيقي</h1>
+        <p class="lead">التدريب على المراجعات المنهجية والتحليل التلوي، في ثلاث باقات. ولمن عنده بحث من أي تصميم آخر، نقدّم التحليل الإحصائي والكتابة كخدمات فردية. الدفع مقابل التدريب والإشراف، وترتيب المؤلفين حسب المساهمة الفعلية.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#start">اكتب تخصصك وشاهد المتاح <span class="arr">←</span></a>
+        </div>
+      </div>
+
+      <aside class="card consult" aria-labelledby="consult-title">
+        <div class="consult-head">
+          <div class="figure" id="figure" hidden></div>
+          <div>
+            <h2 id="consult-title">استشارة مجانية</h2>
+            <p>نسمع هدفك ومرحلة بحثك، ونقول لك بصراحة أي مسار يناسبك.</p>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>المدة</dt><dd><span class="mono">30</span> دقيقة</dd></div>
+          <div><dt>الطريقة</dt><dd>مكالمة صوتية</dd></div>
+          <div><dt>مع</dt><dd>مستشار من فريق MetaAid</dd></div>
+        </dl>
+        <a class="btn btn-solid btn-block" href="https://calendly.com/metaaidmentor/30min" target="_blank" rel="noopener">اختر موعدك <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        <small>الحجز عبر Calendly، ويفتح في صفحة جديدة</small>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pk-title">
+    <div class="wrap">
+      <div class="card pk">
+        <div class="pk-head">
+          <div>
+            <h2 id="pk-title">الباقات</h2>
+            <p>تدريب على المراجعات المنهجية والتحليل التلوي. اختر باقة من الرسم لترى تفاصيلها.</p>
+          </div>
+          <div class="seg-wrap">
+            <span id="cur-label">الأسعار بـ</span>
+            <div class="seg" role="radiogroup" aria-labelledby="cur-label" id="cur-seg">
+              <span class="seg-thumb" id="cur-thumb" aria-hidden="true"></span>
+              <input type="radio" name="cur" id="cur-sar" value="SAR" checked><label for="cur-sar">ريال</label>
+              <input type="radio" name="cur" id="cur-usd" value="USD"><label for="cur-usd">دولار</label>
+              <input type="radio" name="cur" id="cur-egp" value="EGP"><label for="cur-egp">جنيه مصري</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="pk-grid">
+          <div class="plot-box"><div class="plot" id="plot" role="tablist" aria-label="الباقات">
+            <span class="row-ind" id="row-ind" aria-hidden="true"></span>
+
+            <button class="prow" role="tab" id="tab-t1" data-pack="t1" aria-selected="false" aria-controls="d-t1">
+              <span class="pname"><b>شرح فقط</b><small><span class="mono">3</span> محاضرات</small></span>
+              <span class="ptrack"><i class="ci" style="--end:3"></i><i class="sq" style="--end:3;--s:10px"></i></span>
+              <span class="pprice"><span class="amount" data-sar="800">800</span><span class="unit">ريال</span></span>
+            </button>
+
+            <button class="prow" role="tab" id="tab-t2" data-pack="t2" aria-selected="true" aria-controls="d-t2">
+              <span class="pname"><b>شرح + نشر</b><small>محاضرتان ومشروع حقيقي</small></span>
+              <span class="ptrack"><i class="ci" style="--end:6"></i><i class="sq" style="--end:6;--s:12px"></i></span>
+              <span class="pprice"><span class="amount" data-sar="1000">1,000</span><span class="unit">ريال</span></span>
+            </button>
+
+            <button class="prow" role="tab" id="tab-t3" data-pack="t3" aria-selected="false" aria-controls="d-t3">
+              <span class="pname"><b>إعداد القادة</b><small><span class="mono">6</span> إلى <span class="mono">9</span> أشهر</small></span>
+              <span class="ptrack"><i class="ci" style="--end:7"></i><i class="sq" style="--end:7;--s:18px"></i></span>
+              <span class="pprice"><span class="amount" data-sar="3000">3,000</span><span class="unit">ريال</span></span>
+            </button>
+
+            <div class="prow static">
+              <span class="pname"><b>بحثك المنشور</b></span>
+              <span class="ptrack"><i class="dm"></i></span>
+              <span class="pprice"></span>
+            </div>
+
+            <div class="axis" aria-hidden="true">
+              <div class="ticks">
+                <span class="tick"><span class="t">السؤال</span><span class="n">1</span></span>
+                <span class="tick"><span class="t">الفرز</span><span class="n">2</span></span>
+                <span class="tick"><span class="t">الاستخراج</span><span class="n">3</span></span>
+                <span class="tick"><span class="t">الجودة</span><span class="n">4</span></span>
+                <span class="tick"><span class="t">التحليل</span><span class="n">5</span></span>
+                <span class="tick"><span class="t">الكتابة</span><span class="n">6</span></span>
+                <span class="tick pub"><span class="t">النشر</span><span class="n">7</span></span>
+                <span class="tick"><span class="t">القيادة</span><span class="n">8</span></span>
+              </div>
+            </div>
+            <p class="legend" aria-hidden="true">
+              <span><b>1</b>السؤال والبحث</span><span><b>2</b>الفرز</span><span><b>3</b>الاستخراج</span><span><b>4</b>الجودة</span>
+              <span><b>5</b>التحليل</span><span><b>6</b>الكتابة</span><span><b>7</b>النشر</span><span><b>8</b>القيادة</span>
+            </p>
+            <p class="plot-cap">كل خط يبدأ من سؤال البحث وينتهي حيث تتوقف الباقة. الباقة التي تصل إلى الخط المنقّط تشمل النشر.</p>
+          </div></div>
+
+          <div class="detail-wrap">
+            <div class="detail" id="d-t1" role="tabpanel" aria-labelledby="tab-t1" hidden>
+              <span class="badge">تدريب بلا نشر</span>
+              <h3>شرح فقط</h3>
+              <div class="big"><span class="amount" data-sar="800">800</span><span class="unit">ريال</span><span class="per">للفرد</span></div>
+              <p class="pay"></p>
+              <ul class="checks">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>محاضرة: سؤال البحث، استراتيجية البحث، والفرز</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>محاضرة: استخراج البيانات</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>محاضرة: تقييم جودة الدراسات</li>
+                <li class="no"><svg aria-hidden="true"><use href="#i-dash"/></svg>لا تشمل التحليل ولا الكتابة ولا النشر</li>
+              </ul>
+              <a class="btn btn-ink btn-block" href="https://calendly.com/metaaidmentor/30min" target="_blank" rel="noopener">اسأل عن هذه الباقة</a>
+            </div>
+
+            <div class="detail" id="d-t2" role="tabpanel" aria-labelledby="tab-t2">
+              <span class="badge">السعر شامل رسوم النشر</span>
+              <h3>شرح + نشر</h3>
+              <div class="big"><span class="amount" data-sar="1000">1,000</span><span class="unit">ريال</span><span class="per">للفرد</span></div>
+              <p class="pay"></p>
+              <ul class="checks">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>مقعد في مشروع مراجعة منهجية حقيقي، حتى الرد على المحكّمين</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>مجلة مفهرسة في PubMed وScopus</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>البحث متوافق مع شروط SCFHS ومتطلبات الترقيات</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><span class="mono">15</span> مؤلفاً كحد أقصى، شامل المشرف المصنّف</span></li>
+              </ul>
+              <p class="fine">قبول البحث قرار المجلة، ولا أحد يستطيع ضمانه بصدق.</p>
+              <a class="btn btn-ink btn-block" href="#start">اكتب تخصصك وشاهد المتاح <span class="arr">←</span></a>
+            </div>
+
+            <div class="detail" id="d-t3" role="tabpanel" aria-labelledby="tab-t3" hidden>
+              <span class="badge">تشمل النشر</span>
+              <h3>إعداد القادة</h3>
+              <div class="big"><span class="amount" data-sar="3000">3,000</span><span class="unit">ريال</span><span class="per">للفرد</span></div>
+              <p class="pay"></p>
+              <ul class="checks">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>جلسة تقييم في البداية لمستواك وأهدافك، بلا شروط دخول</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>تدريب من سؤال البحث حتى التحليل والكتابة الأكاديمية</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>تقود فريقاً في أحد أبحاث باقة «شرح + نشر»، وفريقنا معك</li>
+              </ul>
+              <p class="fine">ترتيب المؤلف الأول يأتي من قيادتك الفعلية للعمل، وليس من الدفع.</p>
+              <a class="btn btn-ink btn-block" href="#start">اكتب تخصصك وشاهد المتاح <span class="arr">←</span></a>
+            </div>
+          </div>
+        </div>
+        <p class="rate-note" id="rate-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sv-title">
+    <div class="wrap sv-head">
+      <div>
+        <h2 id="sv-title">عندك بحث قائم؟</h2>
+        <p>خمس خدمات فردية لأي تصميم دراسة. لا يوجد سعر ثابت، ونحدد التكلفة بعد الاستشارة المجانية حسب حجم العمل.</p>
+        <p class="designs" aria-label="تصاميم الدراسات"><span>Cohort</span><span>Case-control</span><span>Cross-sectional</span><span>RCT</span><span>SR/MA</span></p>
+      </div>
+      <div>
+        <ul class="sv" id="sv-list">
+          <li>
+            <div><h3>التحليل الإحصائي لكل الأبحاث</h3><p>لأي تصميم دراسة. ننفّذ التحليل ونفسّر النتائج، ونشرح لك ما عملناه حتى تستطيع الدفاع عنه.</p></div>
+            <a href="https://calendly.com/metaaidmentor/30min" target="_blank" rel="noopener">احجز استشارة <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </li>
+          <li>
+            <div><h3>كتابة البحث</h3><p>نكتب معك مسودة البحث من بياناتك ونتائجك، لأي تصميم دراسة. لا نكتب رسائل الماجستير والدكتوراه.</p></div>
+            <a href="https://calendly.com/metaaidmentor/30min" target="_blank" rel="noopener">احجز استشارة <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </li>
+          <li>
+            <div><h3>إدارة النشر واختيار المجلات الموثوقة</h3><p>نختار معك مجلة مناسبة ومفهرسة، ونتابع التقديم حتى قرار المجلة.</p></div>
+            <a href="https://calendly.com/metaaidmentor/30min" target="_blank" rel="noopener">احجز استشارة <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </li>
+          <li>
+            <div><h3>الرد على ملاحظات المحكّمين</h3><p>نحلّل الملاحظات ونجهّز معك الردود والتعديلات المطلوبة.</p></div>
+            <a href="https://calendly.com/metaaidmentor/30min" target="_blank" rel="noopener">احجز استشارة <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </li>
+          <li>
+            <div><h3>خدمة بحثية مخصصة</h3><p>لاحتياج بحثي مشروع لا يدخل في الخدمات السابقة.</p></div>
+            <a href="https://calendly.com/metaaidmentor/30min" target="_blank" rel="noopener">احجز استشارة <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </li>
+        </ul>
+        <blockquote>مساهمة الفريق تُذكر في البحث حسب معايير ICMJE، كمؤلفين أو في الشكر والتقدير.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journals-guide" aria-labelledby="guide-title" hidden>
+    <div class="wrap">
+      <div class="guide">
+        <h2 id="guide-title" style="font-size:var(--t6);font-weight:600">دليل المجلات بدون رسوم نشر</h2>
+        <p style="display:flex;gap:10px;flex-wrap:wrap;margin-block:14px">
+          <select id="g-spec" aria-label="التخصص"><option>كل التخصصات</option></select>
+          <select id="g-q" aria-label="التصنيف"><option>كل التصنيفات</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select>
+          <select id="g-idx" aria-label="الفهرسة"><option>كل الفهارس</option><option>PubMed</option><option>Scopus</option><option>Web of Science</option></select>
+        </p>
+        <p style="color:var(--muted)">لم تُضف مجلات بعد.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="flow" data-view="start" hidden><div class="wrap">
+  <div class="stepper" data-step="1"></div>
+  <span class="kicker">الخطوة <span class="mono">1</span> من <span class="mono">5</span></span>
+  <h2>عرّفنا بوضعك</h2>
+  <p class="lead">دقيقة واحدة. على أساسها نعرض لك المشاريع المناسبة، أو نقول لك بصراحة إن كان التوقيت لا يناسبك.</p>
+  <form id="startForm" class="card formcard" novalidate>
+    <div class="f"><label for="f-name">اسمك</label><input type="text" id="f-name" autocomplete="name"></div>
+    <div class="f"><label for="f-spec">التخصص الذي تستهدفه</label><select id="f-spec"></select></div>
+    <fieldset class="f full"><legend>متى تقدّم على البورد؟</legend><div class="opts" id="g-cycle"></div></fieldset>
+    <fieldset class="f full"><legend>وضعك البحثي الآن</legend><div class="opts" id="g-status"></div></fieldset>
+    <fieldset class="f full"><legend>كم ساعة تستطيع أن تعطي في الأسبوع؟</legend><div class="opts" id="g-hours"></div></fieldset>
+    <label class="agree f full"><input type="checkbox" id="f-consent"><span>أوافق أن يتواصل معي فريق MetaAid على واتساب بخصوص طلبي فقط.</span></label>
+    <div class="f full"><p class="err" id="startErr" hidden></p><div><button class="btn btn-solid" type="submit">اعرض المشاريع المتاحة لي <span class="arr">←</span></button></div></div>
+  </form>
+  <a class="back" href="#services">رجوع إلى الخدمات</a>
+</div></section>
+
+<section class="flow" data-view="match" hidden><div class="wrap">
+  <div class="stepper" data-step="2"></div>
+  <span class="kicker">الخطوة <span class="mono">2</span> من <span class="mono">5</span></span>
+  <h2 id="matchTitle"></h2>
+  <p class="lead" id="matchLead"></p>
+  <div class="notes" id="matchNotes"></div>
+  <div id="matchBody"></div>
+  <a class="back" href="#start">عدّل بياناتك</a>
+</div></section>
+
+<section class="flow" data-view="join" hidden><div class="wrap">
+  <div class="stepper" data-step="3"></div>
+  <span class="kicker">الخطوة <span class="mono">3</span> من <span class="mono">5</span></span>
+  <h2>احجز مقعدك</h2>
+  <div class="paygrid">
+    <div class="card sheet">
+      <h3>الشروط والأحكام</h3>
+      <div class="terms" id="terms" style="margin-top:12px"></div>
+      <fieldset class="f" style="margin-top:18px"><legend>عملة الدفع</legend><div class="opts" id="g-paycur"></div></fieldset>
+      <p class="hint" id="joinPayNote" style="margin-top:8px"></p>
+      <p class="err" id="joinErr" hidden style="margin-top:12px">علّم على الموافقة على الشروط لتكمل.</p>
+      <div class="proj-row" style="margin-top:18px"><button class="btn btn-solid" id="joinBtn" type="button">احجز مقعدي <span class="mono">48</span> ساعة <span class="arr">←</span></button><a href="#match">رجوع للمشاريع</a></div>
+    </div>
+    <div id="joinSummary"></div>
+  </div>
+</div></section>
+
+<section class="flow" data-view="pay" hidden><div class="wrap">
+  <div class="stepper" data-step="4"></div>
+  <span class="kicker">الخطوة <span class="mono">4</span> من <span class="mono">5</span></span>
+  <h2>مقعدك محجوز. بقي التحويل</h2>
+  <p class="lead" id="payLead"></p>
+  <div class="paygrid">
+    <div class="card sheet">
+      <span class="hint">المبلغ</span>
+      <div class="amount-big" id="payAmount"></div>
+      <p class="hint" id="payAmountNote" style="margin-top:6px"></p>
+      <span class="hint" style="display:block;margin-top:18px">رمز الحجز. اكتبه في ملاحظة التحويل</span>
+      <div class="ref" id="payRef"></div>
+      <dl class="kv" id="bankKv"></dl>
+      <p class="hint" style="margin-top:12px">رسوم التحويل الدولي على المحوِّل. تأكد أن المبلغ يصل كاملاً.</p>
+    </div>
+    <div class="card sheet">
+      <h3>حوّلت؟ أكمل الخطوتين التاليتين</h3>
+      <p class="hint" style="margin-top:8px">ارفع صورة الإيصال هنا ليُحفظ في ملفك على النظام، ثم أرسل التأكيد مع الإيصال على واتساب. نتحقق من التحويل خلال <span class="mono">48</span> ساعة.</p>
+      <div class="f" style="margin-top:14px">
+        <label for="receiptFile" style="font-size:var(--t2)">1. ارفع ملف الإيصال (صورة أو PDF، بحد أقصى 5MB)</label>
+        <input type="file" id="receiptFile" accept="image/*,.pdf" style="padding:9px;border:1px dashed var(--rule);border-radius:var(--r2);background:var(--bg);font-size:var(--t2);cursor:pointer">
+      </div>
+      <p class="err" id="uploadErr" hidden style="margin-top:8px"></p>
+      <p class="hint" id="uploadStatus" style="margin-top:8px"></p>
+      <div class="proj-row" style="margin-top:16px">
+        <button class="btn btn-solid" id="payUploadBtn" type="button">2. رفع الإيصال وإرسال التأكيد على واتساب <span class="arr">←</span></button>
+      </div>
+      <div id="payFb" hidden></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="flow" data-view="done" hidden><div class="wrap">
+  <div class="stepper" data-step="5"></div>
+  <span class="kicker">الخطوة <span class="mono">5</span> من <span class="mono">5</span></span>
+  <h2>وصلنا طلبك</h2>
+  <p class="lead" id="doneLead"></p>
+  <div class="paygrid">
+    <div class="card sheet"><h3>رحلتك معنا</h3><ol class="journey" id="journey"></ol></div>
+    <div class="card sheet">
+      <span class="hint">رمز حجزك</span>
+      <div class="ref" id="doneRef"></div>
+      <p class="hint">احفظه. نستخدمه في كل تواصل بخصوص مقعدك.</p>
+      <div id="groupLinkBox" class="note" style="margin-top:16px">
+        بمجرد مراجعة الإيصال (خلال 48 ساعة) واكتمال المجموعة البحثية، سيظهر رابط جروب الواتساب الخاص بمجموعتك هنا، وسنرسله لك أيضاً.
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-ghost btn-sm" id="checkStatusBtn" type="button">تحديث حالة الحجز ورابط الجروب</button>
+      </div>
+    </div>
+  </div>
+  <a class="back" href="#services">رجوع إلى الخدمات</a>
+</div></section>
+</main>
+
+<button class="btn btn-solid btn-sm wa-pill" type="button" id="waPill" aria-label="راسلنا على واتساب"><span class="dot" aria-hidden="true"></span><span class="lbl">عندك استفسار؟ راسلنا واتساب</span></button>
+<div class="wa-pop" id="waPop" hidden></div>
+
+<footer>
+  <div class="wrap">
+    <span>الدفع مقابل التدريب والإشراف. القبول والنشر قرار المجلة.</span>
+    <span class="mono" style="direction:ltr">MetaAid</span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+/* ============================================================================
+   إعدادات الموقع الرئيسية (عدّل هذا القسم فقط لتغيير أي بيانات مستقبلاً)
+   ============================================================================ */
+window.METAAID_CONFIG = {
+  whatsapp: '966546342131', // رقم الواتساب بدون + أو مسافات
+  sheetsUrl: 'https://script.google.com/macros/s/AKfycby-ioJjNtILefg94QGLfZVvYCFR44hUyqvLq5KAxjXMPkihcuUCafM8nFzLzwBSCv0w/exec',
+  calendlyUrl: 'https://calendly.com/metaaidmentor/30min',
+  holdHours: 48,            // مدة حجز المقعد بالساعات
+  priceSAR: 1000,           // سعر باقة (شرح + نشر) بالريال السعودي
+  rates: { SAR: 1, USD: 1 / 3.75, EGP: 13 }, // أسعار الصرف
+  account: { SAR: 'USD', USD: 'USD', EGP: 'EGP' },
+  bank: {
+    USD: [
+      ['اسم المستفيد', 'Ahmed Ali Ali Elsayed Elbataa'],
+      ['البنك', 'QNB الأهلي (QNB Alahli)'],
+      ['عملة الحساب', 'دولار أمريكي'],
+      ['IBAN', 'EG690037021508401002781488289'],
+      ['SWIFT', 'QNBAEGCXXXX'],
+      ['رقم الفرع', '0215']
+    ],
+    EGP: [
+      ['اسم المستفيد', 'Ahmed Ali Ali Elsayed Elbataa'],
+      ['البنك', 'QNB الأهلي (QNB Alahli)'],
+      ['عملة الحساب', 'جنيه مصري'],
+      ['رقم الحساب', '1002781488289'],
+      ['IBAN', 'EG690037021508401002781488289'],
+      ['رقم الفرع', '0215']
+    ]
+  }
+};
+</script>
+
+<script>
+(function () {
+  var SHOW_JOURNALS_GUIDE = false;
+  document.getElementById('journals-guide').hidden = !SHOW_JOURNALS_GUIDE;
+
+  var RATES = window.METAAID_CONFIG.rates;
+  var UNITS = { SAR: 'ريال', USD: 'دولار', EGP: 'جنيه' };
+  var PAY = {
+    SAR: 'التحويل حالياً على <strong>حساب بالدولار</strong>. عند الحجز نعرض المبلغ بالدولار ونثبّته.',
+    USD: 'التحويل على <strong>حساب بنكي بالدولار</strong>.',
+    EGP: 'التحويل على <strong>حساب بنكي بالجنيه المصري</strong>.'
+  };
+  var NOTE = {
+    SAR: '',
+    USD: 'التحويل على حساب بالدولار الأمريكي. المبلغ يُثبَّت لحظة الحجز.',
+    EGP: 'التحويل على حساب بالجنيه المصري. المبلغ يُثبَّت لحظة الحجز.'
+  };
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seg = document.getElementById('cur-seg');
+  var thumb = document.getElementById('cur-thumb');
+  var plot = document.getElementById('plot');
+  var ind = document.getElementById('row-ind');
+  var tabs = Array.prototype.slice.call(plot.querySelectorAll('[role="tab"]'));
+  var amounts = Array.prototype.slice.call(document.querySelectorAll('.amount'));
+
+  function convert(sar, cur) {
+    var v = sar * RATES[cur];
+    return cur === 'EGP' ? Math.round(v / 10) * 10 : Math.round(v);
+  }
+  function show(el, n) { el.textContent = Math.round(n).toLocaleString('en-US'); }
+  function tween(el, to) {
+    var from = Number(el.dataset.now || el.dataset.sar);
+    el.dataset.now = to;
+    if (reduce || from === to) { show(el, to); return; }
+    var t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / 340);
+      show(el, from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function placeThumb() {
+    var input = seg.querySelector('input:checked');
+    var label = seg.querySelector('label[for="' + input.id + '"]');
+    thumb.style.width = label.offsetWidth + 'px';
+    thumb.style.transform = 'translateX(' + label.offsetLeft + 'px)';
+  }
+  function placeRow() {
+    var row = plot.querySelector('[aria-selected="true"]');
+    ind.style.height = row.offsetHeight + 'px';
+    ind.style.transform = 'translateY(' + row.offsetTop + 'px)';
+  }
+
+  function setCurrency(cur) {
+    amounts.forEach(function (el) { tween(el, convert(Number(el.dataset.sar), cur)); });
+    Array.prototype.forEach.call(document.querySelectorAll('.unit'), function (u) { u.textContent = UNITS[cur]; });
+    Array.prototype.forEach.call(document.querySelectorAll('.pay'), function (p) { p.innerHTML = PAY[cur]; });
+    document.getElementById('rate-note').textContent = NOTE[cur];
+    placeThumb();
+    try { localStorage.setItem('metaaid-cur', cur); } catch (e) {}
+  }
+
+  function setPack(id) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.pack === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById('d-' + t.dataset.pack).hidden = !on;
+      if (on && ready && !reduce) {
+        var line = t.querySelector('.ci');
+        line.style.animation = 'none';
+        void line.offsetWidth;
+        line.style.animation = 'grow .5s cubic-bezier(.2, .8, .2, 1)';
+      }
+    });
+    placeRow();
+  }
+  var ready = false;
+
+  function onSeen(el, cls) {
+    if (!('IntersectionObserver' in window)) { el.classList.add(cls); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { el.classList.add(cls); io.disconnect(); } });
+    }, { threshold: 0.2 });
+    io.observe(el);
+  }
+  var svList = document.getElementById('sv-list');
+  Array.prototype.forEach.call(svList.children, function (li, i) { li.style.setProperty('--i', i); });
+  onSeen(document.querySelector('.pk'), 'draw');
+  onSeen(svList, 'in');
+
+  seg.addEventListener('change', function (ev) { if (ev.target.name === 'cur') setCurrency(ev.target.value); });
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { setPack(t.dataset.pack); });
+    t.addEventListener('keydown', function (ev) {
+      var d = ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      ev.preventDefault();
+      var next = tabs[(i + d + tabs.length) % tabs.length];
+      setPack(next.dataset.pack);
+      next.focus();
+    });
+  });
+  window.addEventListener('resize', function () { placeThumb(); placeRow(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeThumb(); placeRow(); });
+
+  var start = 'SAR';
+  try { var saved = localStorage.getItem('metaaid-cur'); if (saved && RATES[saved]) start = saved; } catch (e) {}
+  seg.querySelector('input[value="' + start + '"]').checked = true;
+  thumb.style.transition = 'none';
+  ind.style.transition = 'none';
+  setCurrency(start);
+  setPack('t2');
+  ready = true;
+  requestAnimationFrame(function () { thumb.style.transition = ''; ind.style.transition = ''; });
+
+  var fig = document.getElementById('figure');
+  import('https://cdn.jsdelivr.net/npm/@lucasmarkes/hairline@0.5.1/+esm').then(function (m) {
+    if (!m || typeof m.phone !== 'function') return;
+    fig.hidden = false;
+    m.phone(fig, { label: 'هاتف', intensity: 0.5 });
+  }).catch(function () {});
+})();
+</script>
+
+<script>
+(function () {
+  var SPECS = {
+    im: 'الباطنة', gs: 'الجراحة العامة', fm: 'طب الأسرة', peds: 'طب الأطفال', obgyn: 'النساء والولادة',
+    em: 'طب الطوارئ', rad: 'الأشعة', anes: 'التخدير', ortho: 'جراحة العظام', psych: 'الطب النفسي',
+    derm: 'الجلدية', ophth: 'طب العيون', ent: 'الأنف والأذن والحنجرة', uro: 'المسالك البولية', other: 'تخصص آخر'
+  };
+  var RELATED = { im: ['fm', 'em'], fm: ['im', 'peds'], em: ['im', 'anes'], peds: ['fm'], gs: ['ortho', 'uro'], anes: ['em'], ortho: ['gs'], uro: ['gs'] };
+  var KIND = 'مراجعة منهجية وتحليل تلوي (Systematic Review & Meta-Analysis)';
+  var JOURNAL = 'مفهرسة في PubMed وScopus، ومتوافقة مع شروط SCFHS';
+  var PROJECTS = [
+    { id: 'IM-07', spec: 'im', area: 'أمراض القلب', seats: 11, taken: 7, months: 'حوالي شهرين', supervisor: 'استشاري باطنة مصنّف في الهيئة', start: 'منتصف ديسمبر' },
+    { id: 'IM-05', spec: 'im', area: 'الغدد الصماء', seats: 11, taken: 11, months: 'حوالي شهرين', supervisor: 'استشاري باطنة مصنّف في الهيئة', start: 'بدأ' },
+    { id: 'GS-03', spec: 'gs', area: 'جراحة السمنة', seats: 11, taken: 8, months: 'حوالي شهرين', supervisor: 'استشاري جراحة مصنّف في الهيئة', start: 'بداية يناير' },
+    { id: 'FM-02', spec: 'fm', area: 'الطب الوقائي', seats: 11, taken: 3, months: 'حوالي شهرين', supervisor: 'استشاري طب أسرة مصنّف في الهيئة', start: 'بداية يناير' }
+  ];
+  var OPTS = {
+    cycle: [['this', 'هذه الدورة'], ['next', 'الدورة القادمة'], ['later', 'بعدها'], ['unsure', 'غير متأكد']],
+    status: [['none', 'ليس عندي بحث'], ['idea', 'عندي فكرة فقط'], ['stalled', 'عندي بحث متوقف أو ناقص'], ['published', 'عندي بحث مقبول أو منشور']],
+    hours: [['lt3', 'أقل من 3'], ['3to6', '3 إلى 6'], ['gt6', 'أكثر من 6']]
+  };
+  var STEPS = ['بياناتك', 'المشاريع', 'الحجز', 'الدفع', 'التأكيد'];
+  var CAL = window.METAAID_CONFIG.calendlyUrl;
+  var isLiveProjects = false;
+
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function left(p) { return p.seats - p.taken; }
+
+  var S = {};
+  try { S = JSON.parse(localStorage.getItem('metaaid-flow') || '{}') || {}; } catch (e) { S = {}; }
+  function save() { try { localStorage.setItem('metaaid-flow', JSON.stringify(S)); } catch (e) {} }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.stepper'), function (el) {
+    var n = Number(el.dataset.step);
+    el.innerHTML = STEPS.map(function (s, i) { return '<div class="' + (i + 1 < n ? 'done' : i + 1 === n ? 'now' : '') + '"><i></i>' + s + '</div>'; }).join('');
+  });
+
+  $('#f-spec').innerHTML = '<option value="">اختر</option>' + Object.keys(SPECS).map(function (k) { return '<option value="' + k + '">' + SPECS[k] + '</option>'; }).join('');
+  Object.keys(OPTS).forEach(function (g) {
+    $('#g-' + g).innerHTML = OPTS[g].map(function (o) { return '<label><input type="radio" name="' + g + '" id="' + g + '-' + o[0] + '" value="' + o[0] + '"><span>' + o[1] + '</span></label>'; }).join('');
+  });
+
+  function renderStart() {
+    var f = S.form; if (!f) return;
+    $('#f-name').value = f.name || ''; $('#f-spec').value = f.spec || ''; $('#f-consent').checked = !!f.consent;
+    ['cycle', 'status', 'hours'].forEach(function (g) { var el = document.getElementById(g + '-' + f[g]); if (el) el.checked = true; });
+  }
+
+  $('#startForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    function g(n) { var el = document.querySelector('input[name=' + n + ']:checked'); return el ? el.value : ''; }
+    var f = { name: $('#f-name').value.trim(), spec: $('#f-spec').value, cycle: g('cycle'), status: g('status'), hours: g('hours'), consent: $('#f-consent').checked };
+    var miss = [];
+    if (!f.name) miss.push('اسمك'); if (!f.spec) miss.push('التخصص'); if (!f.cycle) miss.push('موعد التقديم');
+    if (!f.status) miss.push('وضعك البحثي'); if (!f.hours) miss.push('الساعات'); if (!f.consent) miss.push('الموافقة على التواصل');
+    var er = $('#startErr');
+    if (miss.length) { er.hidden = false; er.textContent = 'باقي: ' + miss.join('، ') + '.'; return; }
+    er.hidden = true;
+    S = { form: f }; save();
+    sendToSheet('lead', {
+      name: f.name,
+      spec: f.spec,
+      specLabel: SPECS[f.spec],
+      cycle: f.cycle,
+      status: f.status,
+      hours: f.hours
+    });
+    go('match');
+  });
+
+  function projCard(p, i, solo) {
+    var l = left(p), full = l <= 0, seats = '';
+    for (var k = 0; k < p.seats; k++) seats += '<i class="' + (k < p.taken ? 't' : '') + '" style="--k:' + k + '"></i>';
+    return '<article class="card proj ' + (solo ? 'solo' : '') + '" style="--i:' + i + '">' +
+      '<div class="top"><h3>' + esc(SPECS[p.spec]) + ': ' + esc(p.area) + '</h3><span class="code">' + p.id + '</span></div>' +
+      '<div class="seats">' + seats + '<span>' + (full ? 'مكتمل' : '<span class="mono">' + l + '</span> من <span class="mono">' + p.seats + '</span> متاحة') + '</span></div>' +
+      '<dl><dt>النوع</dt><dd>' + KIND + '</dd>' +
+      '<dt>المدة المتوقعة</dt><dd>' + esc(p.months) + ' لإعداد البحث ورفعه للمجلة، ونكمل معك بعدها حتى القبول والنشر</dd>' +
+      '<dt>المجلة المستهدفة</dt><dd>' + JOURNAL + '</dd>' +
+      '<dt>المشرف</dt><dd>' + esc(p.supervisor) + '</dd>' +
+      '<dt>البداية</dt><dd>' + esc(p.start) + '</dd></dl>' +
+      '<p class="hint">عنوان البحث يصلك بعد تأكيد مقعدك.</p>' +
+      '<div class="proj-row">' + (full
+        ? '<span class="tag">مكتمل</span><button class="btn btn-ghost btn-sm" type="button" data-wait="' + p.spec + '">قائمة الانتظار</button>'
+        : '<button class="btn btn-solid ' + (solo ? '' : 'btn-sm') + '" type="button" data-pick="' + p.id + '">احجز مقعداً في هذا المشروع <span class="arr">←</span></button>') +
+      '</div><p class="hint fb" hidden></p></article>';
+  }
+
+  function renderMatch() {
+    var f = S.form, sp = SPECS[f.spec], notes = [];
+    if (!isLiveProjects) notes.push(['', 'المشاريع المعروضة هنا أمثلة للمراجعة، وليست بيانات حقيقية.']);
+    if (f.cycle === 'this') notes.push(['bad', 'للدورة الحالية: البحث يجب أن يكون منشوراً وقت تقديمك، ومراجعة منهجية من الصفر غالباً لا تلحق. المشاريع أدناه مناسبة للدورة القادمة.' + (f.status === 'stalled' ? ' عندك بحث متوقف؟ <a href="' + CAL + '" target="_blank" rel="noopener">احجز استشارة لنقيّمه</a>.' : '')]);
+    if (f.status === 'published') notes.push(['ok', 'عندك بحث منشور أو مقبول؟ تأكد أولاً أنه يُحتسب لك قبل أن تبدأ بحثاً ثانياً.']);
+    if (f.hours === 'lt3') notes.push(['', 'المشروع يحتاج وقتاً أسبوعياً ثابتاً. أقل من 3 ساعات غالباً لا يكفي في مرحلتي الفرز والاستخراج.']);
+    $('#matchNotes').innerHTML = notes.map(function (n) { return '<div class="note ' + n[0] + '">' + n[1] + '</div>'; }).join('');
+
+    var mine = PROJECTS.filter(function (p) { return p.spec === f.spec; });
+    var open = mine.filter(function (p) { return left(p) > 0; }), full = mine.filter(function (p) { return left(p) <= 0; });
+    var rel = PROJECTS.filter(function (p) { return (RELATED[f.spec] || []).indexOf(p.spec) > -1 && left(p) > 0; });
+    var first = esc(f.name.split(' ')[0]), title, lead, body = '', n = 0;
+    function cards(list, solo) { return '<div class="projects">' + list.map(function (p) { return projCard(p, n++, solo); }).join('') + '</div>'; }
+    if (open.length === 1) {
+      title = first + '، يوجد مشروع واحد مفتوح في ' + sp; lead = 'المقاعد محدودة، وتُحجز بالترتيب.'; body = cards(open, true);
+    } else if (open.length > 1) {
+      title = first + '، يوجد ' + open.length + ' مشاريع مفتوحة في ' + sp; lead = 'اختر المشروع الذي يناسب اهتمامك وموعد البداية.'; body = cards(open, false);
+    } else {
+      title = first + (full.length ? '، مشاريع ' + sp + ' مكتملة الآن' : '، لا يوجد مشروع مفتوح في ' + sp + ' الآن');
+      lead = 'سجّل في قائمة الانتظار، ونخبرك أول ما يُفتح مشروع في تخصصك. نفتح المشاريع حسب عدد المسجلين في كل تخصص.';
+      body = '<div class="proj-row"><button class="btn btn-solid" type="button" data-wait="' + f.spec + '">سجّلني في قائمة انتظار ' + sp + '</button></div><p class="hint fb" hidden style="margin-top:12px"></p>';
+    }
+    if (!open.length && full.length) body += '<h3 class="sub">المشاريع المكتملة</h3>' + cards(full, false);
+    if (rel.length && open.length < 2) body += '<h3 class="sub">مشاريع قريبة من تخصصك</h3><p class="hint" style="margin-top:4px">الأفضل أن يكون البحث قريباً من اهتمامك.</p>' + cards(rel, false);
+    $('#matchTitle').textContent = title; $('#matchLead').textContent = lead; $('#matchBody').innerHTML = body;
+  }
+
+  var CONFIG = window.METAAID_CONFIG;
+  var CUR = { SAR: 'ريال', USD: 'دولار', EGP: 'جنيه' };
+  function amountIn(cur) { var v = CONFIG.priceSAR * CONFIG.rates[cur]; return cur === 'EGP' ? Math.round(v / 10) * 10 : Math.round(v); }
+  function num(n) { return Number(n).toLocaleString('en-US'); }
+
+  function sendToSheet(action, payload) {
+    if (!CONFIG.sheetsUrl) return Promise.resolve();
+    try {
+      return fetch(CONFIG.sheetsUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, timestamp: new Date().toISOString(), data: payload })
+      }).catch(function () {});
+    } catch (e) { return Promise.resolve(); }
+  }
+
+  if (CONFIG.sheetsUrl) {
+    try {
+      fetch(CONFIG.sheetsUrl).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && Array.isArray(d.projects) && d.projects.length) {
+          PROJECTS = d.projects;
+          isLiveProjects = true;
+          if (cur === 'match') renderMatch();
+        }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function copyText(t, btn) {
+    function done() { var o = btn.textContent; btn.textContent = 'تم النسخ'; setTimeout(function () { btn.textContent = o; }, 1400); }
+    try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) {}
+  }
+  function wa(text, fbEl, after) {
+    fbEl.hidden = false;
+    fbEl.innerHTML = CONFIG.whatsapp
+      ? '<div class="note" style="margin-top:14px">الرسالة جاهزة:<pre class="fbmsg"></pre><a class="btn btn-solid btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text) + '">افتح واتساب</a></div>'
+      : '<div class="note" style="margin-top:14px">رقم واتساب MetaAid لم يُضف للموقع بعد. هذه هي الرسالة التي ستُرسل:<pre class="fbmsg"></pre><button class="copy" type="button">انسخ</button></div>';
+    fbEl.querySelector('pre').textContent = text;
+    var c = fbEl.querySelector('.copy'); if (c) c.onclick = function () { copyText(text, c); };
+    if (after) after(fbEl.firstChild);
+  }
+  function summary() {
+    var f = S.form;
+    function t(g, v) { var o = OPTS[g].filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : ''; }
+    return 'الاسم: ' + f.name + '\nالتخصص: ' + SPECS[f.spec] + '\nموعد التقديم: ' + t('cycle', f.cycle) + '\nالوضع البحثي: ' + t('status', f.status) + '\nالساعات في الأسبوع: ' + t('hours', f.hours);
+  }
+
+  $('#matchBody').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pick],[data-wait]'); if (!b) return;
+    if (b.dataset.pick) { S.pid = b.dataset.pick; delete S.ref; delete S.sent; save(); go('join'); return; }
+    var box = b.closest('.proj') || $('#matchBody');
+    var fb = box.querySelector('.fb'); if (!fb) return;
+    sendToSheet('waitlist', {
+      name: S.form.name,
+      waitSpec: b.dataset.wait,
+      waitSpecLabel: SPECS[b.dataset.wait],
+      cycle: S.form.cycle,
+      status: S.form.status,
+      hours: S.form.hours
+    });
+    wa('السلام عليكم، أريد الانضمام لقائمة انتظار ' + SPECS[b.dataset.wait] + '.\n' + summary(), fb);
+  });
+
+  var TERMS = [
+    'مكاني في قائمة المؤلفين يتحدد حسب مساهمتي الفعلية.',
+    'القبول والنشر قرار المجلة، ولا يوجد ضمان قبول.',
+    'إن لم أسلّم مهامي بعد تنبيهين، يُحذف اسمي من البحث.',
+    'الاسترجاع كامل قبل محاضرة البداية فقط.',
+    'المقعد يُحجز 48 ساعة، وإن لم يصل التحويل يعود للمتاح.'
+  ];
+  function proj() { return PROJECTS.filter(function (p) { return p.id === S.pid; })[0] || S.projSnapshot; }
+  function payCur() { var el = document.querySelector('input[name=paycur]:checked'); return el ? el.value : 'SAR'; }
+  function payNote(cur) {
+    var acc = CONFIG.account[cur];
+    return cur === 'SAR'
+      ? 'التحويل حالياً على حساب بالدولار: ' + num(amountIn('USD')) + ' دولار. المبلغ يُثبَّت لحظة الحجز.'
+      : 'التحويل على حساب ' + (acc === 'USD' ? 'بالدولار' : 'بالجنيه المصري') + '. المبلغ يُثبَّت لحظة الحجز.';
+  }
+  function renderJoinPrice() {
+    var cur = payCur();
+    $('#joinPrice').innerHTML = num(amountIn(cur)) + '<small>' + CUR[cur] + '</small>';
+    $('#joinPayNote').textContent = payNote(cur);
+  }
+  function renderJoin() {
+    var p = proj(); if (!p) { go('match'); return; }
+    $('#terms').innerHTML =
+      '<details style="background:var(--bg);border:1px solid var(--rule);border-radius:var(--r2);padding:12px 14px;margin-bottom:12px">' +
+        '<summary style="cursor:pointer;font-weight:600;font-size:var(--t2)">اقرأ الشروط والأحكام (<span class="mono">5</span> نقاط)</summary>' +
+        '<ul style="margin-top:10px;padding-inline-start:18px;list-style:disc;font-size:var(--t2);color:var(--muted);display:flex;flex-direction:column;gap:6px">' +
+          TERMS.map(function (t) { return '<li>' + t + '</li>'; }).join('') +
+        '</ul>' +
+      '</details>' +
+      '<label class="agree" style="border-top:0;padding-top:4px"><input type="checkbox" id="t-all"><span>أوافق على جميع الشروط والأحكام الموضحة أعلاه</span></label>';
+    var saved = 'SAR'; try { saved = localStorage.getItem('metaaid-cur') || 'SAR'; } catch (e) {}
+    $('#g-paycur').innerHTML = Object.keys(CUR).map(function (c) { return '<label><input type="radio" name="paycur" id="paycur-' + c + '" value="' + c + '"' + (c === saved ? ' checked' : '') + '><span>' + (c === 'EGP' ? 'جنيه مصري' : CUR[c]) + '</span></label>'; }).join('');
+    $('#joinErr').hidden = true;
+    var l = left(p), seats = '';
+    for (var k = 0; k < p.seats; k++) seats += '<i class="' + (k < p.taken ? 't' : '') + '" style="--k:' + k + '"></i>';
+    $('#joinSummary').innerHTML = '<article class="card sheet" style="display:flex;flex-direction:column;gap:14px">' +
+      '<div class="proj"><div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3>' + esc(SPECS[p.spec]) + ': ' + esc(p.area) + '</h3><span class="mono hint">' + p.id + '</span></div></div>' +
+      '<div class="seats">' + seats + '<span><span class="mono">' + l + '</span> من <span class="mono">' + p.seats + '</span> متاحة</span></div>' +
+      '<p class="hint">باقة «شرح + نشر». السعر شامل رسوم النشر في المجلة.</p>' +
+      '<div class="amount-big" id="joinPrice"></div></article>';
+    $('#joinSummary .proj').style.cssText = 'padding:0;animation:none;transform:none;box-shadow:none';
+    renderJoinPrice();
+  }
+  $('#g-paycur').addEventListener('change', renderJoinPrice);
+  $('#joinBtn').addEventListener('click', function () {
+    var ok = !!(document.getElementById('t-all') && document.getElementById('t-all').checked);
+    $('#joinErr').hidden = ok; if (!ok) return;
+    var p = proj(), cur = payCur(), acc = CONFIG.account[cur];
+    S.ref = p.id + '-' + String(Math.floor(1000 + Math.random() * 9000));
+    S.until = Date.now() + CONFIG.holdHours * 3600e3;
+    S.cur = cur; S.acc = acc; S.shown = amountIn(cur); S.pay = amountIn(acc);
+    S.projSnapshot = { id: p.id, spec: p.spec, area: p.area };
+    save();
+    sendToSheet('reservation', {
+      ref: S.ref,
+      pid: p.id,
+      specLabel: SPECS[p.spec],
+      area: p.area,
+      name: S.form.name,
+      shownCur: cur,
+      shownAmount: S.shown,
+      payAcc: acc,
+      payAmount: S.pay
+    });
+    go('pay');
+  });
+
+  function fmtDate(ms) {
+    try { return new Date(ms).toLocaleString('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); }
+    catch (e) { return new Date(ms).toString(); }
+  }
+  function payLine() { return num(S.pay) + ' ' + CUR[S.acc] + (S.cur !== S.acc ? ' (ما يعادل ' + num(S.shown) + ' ' + CUR[S.cur] + ')' : ''); }
+  function renderPay() {
+    var p = proj();
+    $('#payLead').textContent = 'حجزنا لك مقعداً في ' + SPECS[p.spec] + ': ' + p.area + '، حتى ' + fmtDate(S.until) + '.';
+    $('#payAmount').innerHTML = num(S.pay) + '<small>' + CUR[S.acc] + '</small>';
+    $('#payAmountNote').textContent = S.cur !== S.acc
+      ? 'ما يعادل ' + num(S.shown) + ' ' + CUR[S.cur] + '. التحويل على حساب بالدولار إلى أن يتوفر حساب سعودي.'
+      : 'المبلغ ثابت من لحظة الحجز.';
+    $('#payRef').textContent = S.ref;
+    $('#bankKv').innerHTML = CONFIG.bank[S.acc].concat([['رمز الحجز', S.ref]]).map(function (r) {
+      return '<dt>' + esc(r[0]) + '</dt><dd class="' + (/IBAN|SWIFT|رمز|رقم/.test(r[0]) ? 'mono' : '') + '">' + esc(r[1]) + '</dd><dd><button class="copy" type="button" data-c="' + esc(r[1]) + '">انسخ</button></dd>';
+    }).join('');
+    $('#payFb').hidden = true;
+    $('#uploadErr').hidden = true;
+    $('#uploadStatus').textContent = '';
+    if ($('#receiptFile')) $('#receiptFile').value = '';
+  }
+  $('#bankKv').addEventListener('click', function (e) { var b = e.target.closest('.copy'); if (b) copyText(b.dataset.c, b); });
+  $('#payUploadBtn').addEventListener('click', function () {
+    var input = $('#receiptFile'), errEl = $('#uploadErr'), stEl = $('#uploadStatus');
+    errEl.hidden = true;
+    if (!input || !input.files || !input.files[0]) {
+      errEl.hidden = false; errEl.textContent = 'اختر صورة أو ملف PDF للإيصال أولاً.'; return;
+    }
+    var file = input.files[0];
+    if (file.size > 5 * 1024 * 1024) {
+      errEl.hidden = false; errEl.textContent = 'حجم الملف كبير جداً. الحد الأقصى 5 ميجابايت.'; return;
+    }
+    var p = proj();
+    var btn = $('#payUploadBtn');
+    btn.disabled = true;
+    stEl.textContent = 'جاري رفع الإيصال وحفظه في ملفك...';
+    var reader = new FileReader();
+    reader.onload = function () {
+      var b64 = String(reader.result || '').split(',')[1] || '';
+      sendToSheet('upload_receipt', {
+        ref: S.ref,
+        pid: p.id,
+        specLabel: SPECS[p.spec],
+        area: p.area,
+        name: S.form.name,
+        payLine: payLine(),
+        fileName: file.name,
+        mimeType: file.type || 'application/octet-stream',
+        base64: b64
+      }).then(function () {
+        btn.disabled = false;
+        stEl.textContent = 'تم حفظ الإيصال على النظام بنجاح! أرسل الآن التأكيد على واتساب:';
+        wa('السلام عليكم، حوّلت رسوم المشروع ورفعت الإيصال على الموقع.\nرمز الحجز: ' + S.ref + '\nالمشروع: ' + SPECS[p.spec] + ': ' + p.area + '\nالمبلغ: ' + payLine() + '\n' + summary(), $('#payFb'), function (box) {
+          var nx = document.createElement('button');
+          nx.className = 'btn btn-ghost btn-sm'; nx.type = 'button'; nx.style.marginInlineStart = '10px'; nx.textContent = 'أرسلتها على واتساب، أكمل';
+          nx.onclick = function () { S.sent = true; save(); go('done'); };
+          box.appendChild(nx);
+        });
+      });
+    };
+    reader.onerror = function () {
+      btn.disabled = false;
+      errEl.hidden = false; errEl.textContent = 'تعذر قراءة الملف. جرّب ملفاً آخر.';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  var JOURNEY = [
+    ['قدّمت بياناتك', ''], ['حجزت مقعدك', ''], ['أرسلت الإيصال', ''],
+    ['نتحقق من التحويل', 'خلال 48 ساعة من وصول الإيصال'],
+    ['نرسل لك رابط مجموعة المشروع', 'عند اكتمال المجموعة وتأكيد الحجز'],
+    ['محاضرة البداية وجلسة المعايرة', ''],
+    ['الفرز واستخراج البيانات', 'مهام أسبوعية، ونراجع عملك'],
+    ['التحليل والكتابة', ''],
+    ['التقديم للمجلة والرد على المحكّمين', ''],
+    ['النشر', 'ونتأكد معك أن البحث يحقق شروط SCFHS']
+  ];
+  function checkReservationStatus() {
+    var box = $('#groupLinkBox');
+    if (!CONFIG.sheetsUrl || !S.ref) return;
+    box.className = 'note';
+    box.textContent = 'جاري التحقق من حالة حجزك...';
+    fetch(CONFIG.sheetsUrl + '?ref=' + encodeURIComponent(S.ref))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.found) {
+          box.textContent = 'طلبك مسجل قيد المراجعة. سنؤكد الحجز خلال 48 ساعة.';
+          return;
+        }
+        if (d.status === 'مؤكد' && d.whatsappGroup) {
+          box.className = 'note ok';
+          box.innerHTML = '<strong>تم تأكيد حجزك واكتمال المجموعة!</strong><br>انضم الآن إلى جروب الواتساب الخاص بمجموعتك البحثية:<div style="margin-top:10px"><a class="btn btn-solid btn-sm" target="_blank" rel="noopener" href="' + esc(d.whatsappGroup) + '">دخول جروب الواتساب <span class="arr">←</span></a></div>';
+        } else if (d.status === 'مؤكد') {
+          box.className = 'note ok';
+          box.textContent = 'تم تأكيد حجزك بنجاح! جروب الواتساب سيُفتح ويظهر رابطه هنا بمجرد اكتمال عدد المجموعة.';
+        } else {
+          box.textContent = 'حالة حجزك الحالية: ' + (d.status || 'قيد المراجعة') + '. نراجع الإيصال خلال 48 ساعة.';
+        }
+      })
+      .catch(function () {
+        box.textContent = 'تعذر الاتصال حالياً. جرّب مرة أخرى أو تواصل معنا على واتساب برمز الحجز.';
+      });
+  }
+  $('#checkStatusBtn').addEventListener('click', checkReservationStatus);
+  function renderDone() {
+    var p = proj(), f = S.form;
+    $('#doneLead').textContent = 'شكراً ' + f.name.split(' ')[0] + '. حين يصلنا الإيصال، نؤكد مقعدك في مشروع ' + SPECS[p.spec] + ': ' + p.area + ' ونرسل لك رابط المجموعة.';
+    $('#doneRef').textContent = S.ref;
+    $('#journey').innerHTML = JOURNEY.map(function (j, i) {
+      return '<li style="--i:' + i + '" class="' + (i < 3 ? 'd' : i === 3 ? 'now' : '') + (i === JOURNEY.length - 1 ? ' last' : '') + '"><b>' + j[0] + '</b>' + (j[1] ? '<span>' + j[1] + '</span>' : '') + '</li>';
+    }).join('');
+    checkReservationStatus();
+  }
+
+  $('#waPill').addEventListener('click', function () {
+    var pop = $('#waPop');
+    if (!pop.hidden) { pop.hidden = true; return; }
+    wa('السلام عليكم، عندي استفسار عن MetaAid.', pop);
+  });
+  document.addEventListener('click', function (e) {
+    var pop = $('#waPop');
+    if (!pop.hidden && !pop.contains(e.target) && !$('#waPill').contains(e.target)) pop.hidden = true;
+  });
+
+  var VIEWS = ['services', 'start', 'match', 'join', 'pay', 'done'];
+  var NEEDS = {
+    match: function () { return S.form; }, join: function () { return S.form && S.pid && proj(); },
+    pay: function () { return S.form && S.ref && proj(); }, done: function () { return S.form && S.ref && S.sent && proj(); }
+  };
+  var cur = 'services';
+  function go(v) {
+    show(v, true);
+    try { if (location.protocol !== 'data:') location.hash = v; } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    e.preventDefault();
+    go(a.getAttribute('href').slice(1));
+  });
+  function renderActiveBanner() {
+    var banner = $('#activeBookingBanner');
+    if (!banner) return;
+    if (S.ref && S.sent && S.form) {
+      $('#activeBookingRef').textContent = S.ref;
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
+  }
+  function show(v, force) {
+    if (VIEWS.indexOf(v) < 0) v = 'services';
+    if (NEEDS[v] && !NEEDS[v]()) v = 'start';
+    if (v === cur && !force) return;
+    cur = v;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (s) { s.hidden = s.dataset.view !== v; });
+    if (v === 'start') renderStart();
+    if (v === 'match') renderMatch();
+    if (v === 'join') renderJoin();
+    if (v === 'pay') renderPay();
+    if (v === 'done') renderDone();
+    if (v === 'services') { renderActiveBanner(); window.dispatchEvent(new Event('resize')); }
+    window.scrollTo(0, 0);
+  }
+  renderActiveBanner();
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  if (location.hash.length > 1) show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
