@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1pvtupOMa8xo1zOAQIf1Wo3slVt0ybncPHCXYwnFyLE='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q3KCCDSsOrWWvr8kemGi57GRMn4t5BGFmezijN51WEU='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- If you edit the <script> at the bottom, its sha256 in the CSP above must be recomputed or the page JS will stop running. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -200,6 +200,10 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 .pk .pr{font-family:var(--disp);font-size:1.1rem}
 .err{color:var(--accent);font-size:.85rem;margin-top:.6rem}
 .err[hidden]{display:none}
+.faq{margin-top:1.6rem;border-top:1px solid var(--line);max-width:48rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;min-height:44px;padding:.9rem 0;font-size:1.05rem;color:var(--fg)}
+.faq details p{margin:0 0 1.1rem;color:var(--mut);line-height:1.8}
 </style>
 <style>
 /* --- packages accordion --- */
@@ -262,6 +266,7 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
       <a href="#packages">الباقات</a>
       <a href="#journey">الرحلة</a>
       <a href="#services">الخدمات</a>
+      <a href="#faq">الأسئلة</a>
     </nav>
     <a class="btn" href="#booking">احجز مقعدك</a>
   </div>
@@ -275,6 +280,7 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
         <a href="#packages">الباقات</a>
         <a href="#journey">الرحلة</a>
         <a href="#services">الخدمات</a>
+        <a href="#faq">الأسئلة</a>
         <a href="#booking">احجز مقعدك</a>
       </nav>
     </div>
@@ -286,8 +292,8 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
           <a class="btn" href="#booking">احجز مقعدك</a>
           <a class="btn btn--o" href="https://calendly.com/metaaidmentor/30min" target="_blank" rel="noopener">استشارة مجانية</a>
         </div>
-        <p class="sm mut" style="margin-top:.75rem;opacity:.75">الاستشارة المجانية 30 دقيقة، مكالمة صوتية مع مستشار من فريق MetaAid، عبر Calendly وتفتح في صفحة جديدة.</p>
-        <a class="more" href="#packages">شوف الباقات ↓</a>
+        <p class="sm mut" style="margin-top:.75rem;opacity:.75">الاستشارة المجانية 30 دقيقة، اجتماع أونلاين مع مستشار من فريق MetaAid. تحجز موعدك عبر Calendly، ويوصلك رابط الاجتماع بعد التأكيد.</p>
+        <a class="more" href="#packages">اطّلع على الباقات ↓</a>
       </div>
     </div>
     <div class="facts">
@@ -302,8 +308,8 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 <section id="packages">
   <div class="wrap">
     <h2 class="sec-t">الباقات</h2>
-    <p class="lede">تدريب على المراجعات المنهجية والتحليل التلوي. افتح الباقة اللي تناسبك وشوف تفاصيلها.</p>
-    <p class="sm mut" style="margin-top:.8rem">الأسعار بالريال السعودي</p>
+    <p class="lede">تدريب على المراجعات المنهجية والتحليل التلوي. افتح الباقة اللي تناسبك واطّلع على تفاصيلها.</p>
+    <p class="sm mut" style="margin-top:.8rem">الأسعار بالريال السعودي. باقتا «شرح + نشر» و«إعداد القادة» تُدفعان على دفعتين: 50% عند الانضمام، و50% عند تقديم البحث للمجلة.</p>
 
     <div class="acc" id="acc">
       <article class="acc-item" data-p="basic">
@@ -378,6 +384,7 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
                 <li>مجلة مفهرسة في PubMed وScopus</li>
                 <li>البحث متوافق مع شروط SCFHS ومتطلبات الترقيات</li>
                 <li>15 مؤلفاً كحد أقصى، شامل المشرف المصنّف</li>
+                <li>الدفع على دفعتين: 500 عند الانضمام، و500 عند تقديم البحث للمجلة</li>
               </ul>
               <p class="acc-foot">قبول البحث قرار المجلة، ولا أحد يستطيع ضمانه بصدق.</p>
               <a class="btn" href="#booking" data-pkg="pub">احجز مقعدك</a>
@@ -408,12 +415,14 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
               </svg>
             </div>
             <div class="acc-txt">
-              <p class="acc-kick">6 إلى 9 أشهر</p>
+              <p class="acc-kick">السعر شامل رسوم النشر <span class="tag">تشمل النشر</span></p>
               <ul>
+                <li>المدة من 6 إلى 9 أشهر</li>
                 <li>جلسة تقييم في البداية لمستواك وأهدافك، بلا شروط دخول</li>
                 <li>تدريب من سؤال البحث حتى التحليل والكتابة الأكاديمية</li>
                 <li>تقود فريقاً في أحد أبحاث باقة «شرح + نشر»، وفريقنا معك</li>
                 <li>ترتيب المؤلف الأول يأتي من قيادتك الفعلية للعمل، وليس من الدفع.</li>
+                <li>الدفع على دفعتين: 1,500 عند الانضمام، و1,500 عند تقديم البحث للمجلة</li>
               </ul>
               <a class="btn" href="#booking" data-pkg="lead">احجز مقعدك</a>
             </div>
@@ -423,7 +432,7 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
     </div>
 
     <div class="strip">
-      <p>اختار باقتك، وابدأ الحجز.</p>
+      <p>اختر باقتك، وابدأ الحجز.</p>
       <a class="btn" href="#booking">احجز مقعدك</a>
     </div>
   </div>
@@ -433,24 +442,39 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   <div class="wrap jr2">
     <div class="jr-side">
       <h2 class="sec-t">بحثك المنشور</h2>
-      <p class="lede">الرحلة من سؤال البحث لحد النشر، وكل باقة بتوصل لحد خط معيّن.</p>
+      <p class="lede">الرحلة من سؤال البحث إلى النشر، وكل باقة توصلك إلى خط معيّن.</p>
       <ul class="key">
-        <li><b>شرح فقط</b><span>لحد الخط 4</span></li>
-        <li><b>شرح + نشر</b><span>لحد الخط 7</span></li>
-        <li><b>إعداد القادة</b><span>لحد الخط 8</span></li>
+        <li><b>شرح فقط</b><span>إلى الخط 4</span></li>
+        <li><b>شرح + نشر</b><span>إلى الخط 7</span></li>
+        <li><b>إعداد القادة</b><span>إلى الخط 8</span></li>
       </ul>
-      <p class="jr-note">الخط المنقّط: من هنا تبدأ الباقة اللي تشمل النشر.</p>
+      <p class="jr-note">الخط المنقّط: من هنا تبدأ الباقات اللي تشمل النشر.</p>
     </div>
     <ol class="jr">
-      <li><span class="dot">1</span><div><b class="t">السؤال والبحث</b><span class="d">بنكتب سؤال البحث واستراتيجية البحث.</span></div></li>
+      <li><span class="dot">1</span><div><b class="t">السؤال والبحث</b><span class="d">نكتب سؤال البحث واستراتيجية البحث.</span></div></li>
       <li><span class="dot">2</span><div><b class="t">الفرز</b><span class="d">نفرز النتائج ونختار الدراسات اللي تدخل.</span></div></li>
       <li><span class="dot">3</span><div><b class="t">الاستخراج</b><span class="d">نستخرج بيانات كل دراسة في جدول واحد.</span></div></li>
       <li><span class="dot">4</span><div><b class="t">الجودة</b><span class="d">نقيّم جودة كل دراسة بأداة معتمدة.</span></div></li>
       <li><span class="dot">5</span><div><b class="t">التحليل</b><span class="d">التحليل التلوي أو الوصفي، وتفسير النتائج.</span></div></li>
       <li><span class="dot">6</span><div><b class="t">الكتابة</b><span class="d">مسودة البحث بمعايير المجلة المستهدفة.</span></div></li>
       <li class="dotted"><span class="dot">7</span><div><b class="t">النشر</b><span class="d">التقديم للمجلة والرد على المحكّمين.</span></div></li>
-      <li><span class="dot">8</span><div><b class="t">القيادة</b><span class="d">تقود فريق البحث، وترتيب المؤلف الأول بييجي من هنا.</span></div></li>
+      <li><span class="dot">8</span><div><b class="t">القيادة</b><span class="d">تقود فريق البحث، وترتيب المؤلف الأول يأتي من هنا.</span></div></li>
     </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec-t">أسئلة شائعة</h2>
+    <div class="faq">
+      <details><summary>هل تضمنون قبول البحث ونشره؟</summary><p>لا. قبول البحث قرار المجلة، ولا أحد يستطيع ضمانه بصدق. الدفع مقابل التدريب والإشراف، ونرافقك في التقديم حتى الرد على المحكّمين.</p></details>
+      <details><summary>وش الفرق بين الباقات الثلاث؟</summary><p>«شرح فقط» ثلاث محاضرات بدون نشر. «شرح + نشر» مقعد في مشروع مراجعة منهجية حقيقي حتى النشر. «إعداد القادة» من 6 إلى 9 أشهر، تقود فيها فريقاً في أحد الأبحاث. الباقتان الأخيرتان شاملتان رسوم النشر.</p></details>
+      <details><summary>كيف يكون الدفع؟</summary><p>باقتا «شرح + نشر» و«إعداد القادة» على دفعتين: 50% عند الانضمام، و50% عند تقديم البحث للمجلة. التحويل بنكي، وبيانات الحساب نرسلها فقط من رقمنا الرسمي على واتساب.</p></details>
+      <details><summary>كم مدة حجز المقعد؟</summary><p>نحجز مقعدك 48 ساعة من وصول رسالتك على واتساب، ونتحقق من التحويل خلال 48 ساعة.</p></details>
+      <details><summary>كيف يتحدد ترتيب المؤلفين؟</summary><p>حسب المساهمة الفعلية في العمل ووفق معايير ICMJE، وليس حسب المبلغ المدفوع. الحد الأقصى 15 مؤلفاً شامل المشرف.</p></details>
+      <details><summary>كم تكلفة الخدمات الفردية؟</summary><p>ما لها سعر ثابت. نفهم احتياجك في الاستشارة المجانية أولاً، ثم نحدد التكلفة حسب حجم العمل.</p></details>
+      <details><summary>وش هي الاستشارة المجانية؟</summary><p>اجتماع أونلاين مدته 30 دقيقة مع مستشار من فريق MetaAid. تختار الموعد المناسب لك عبر Calendly، ويوصلك رابط الاجتماع بعد التأكيد.</p></details>
+    </div>
   </div>
 </section>
 
@@ -472,7 +496,7 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 
         <div class="step act" data-step="1">
           <h3 tabindex="-1">عرّفنا بوضعك</h3>
-          <p>ثلاث اختيارات بس. على أساسها نعرض لك المشاريع المناسبة، أو نقول لك بصراحة إن كان التوقيت لا يناسبك.</p>
+          <p>ثلاثة اختيارات فقط. على أساسها نعرض لك المشاريع المناسبة، أو نقول لك بصراحة إن كان التوقيت لا يناسبك.</p>
           <p class="sm mut" id="pkgchip" hidden style="margin-bottom:1.2rem"></p>
           <div class="f">
             <label>متى تقدّم على البورد؟<select id="sel-board"><option>خلال سنة</option><option>خلال سنتين</option><option>أكثر من سنتين</option><option>لم أحدد بعد</option></select></label>
@@ -480,19 +504,19 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
             <label>كم ساعة تستطيع أن تعطي في الأسبوع؟<select id="sel-hours"><option>أقل من 5 ساعات</option><option>من 5 إلى 10 ساعات</option><option>أكثر من 10 ساعات</option></select></label>
             <label class="chk"><input type="checkbox" id="chk-wa"> <span>أوافق أن يتواصل معي فريق MetaAid على واتساب بخصوص طلبي فقط.</span></label>
           </div>
-          <p class="err" id="err1" role="alert" hidden>محتاج موافقتك على التواصل على واتساب، لأن الحجز كله بيكمل هناك.</p>
-          <div class="wiz-acts"><button class="btn" type="button" data-go="2">كمّل</button></div>
+          <p class="err" id="err1" role="alert" hidden>نحتاج موافقتك على التواصل عبر واتساب، لأن الحجز يكتمل هناك.</p>
+          <div class="wiz-acts"><button class="btn" type="button" data-go="2">التالي</button></div>
         </div>
 
         <div class="step" data-step="2">
           <h3 tabindex="-1">بياناتك</h3>
-          <p>الاسم والتخصص، عشان نعرف نكلّمك صح.</p>
+          <p>الاسم والتخصص، حتى نتواصل معك بالشكل الصحيح.</p>
           <div class="f">
             <label>اسمك<input id="f-name" type="text" autocomplete="name" maxlength="80"></label>
             <label>التخصص الذي تستهدفه<input id="f-spec" type="text" maxlength="80"></label>
           </div>
           <p class="err" id="err2" role="alert" hidden>اكتب اسمك على الأقل.</p>
-          <div class="wiz-acts"><button class="btn" type="button" data-go="3">كمّل</button><button class="back" type="button" data-go="1">رجوع</button></div>
+          <div class="wiz-acts"><button class="btn" type="button" data-go="3">التالي</button><button class="back" type="button" data-go="1">رجوع</button></div>
         </div>
 
         <div class="step" data-step="3">
@@ -505,27 +529,30 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
             <label data-p="lead"><input type="radio" name="pkg" value="lead"><span class="nm">إعداد القادة</span><span class="pr">3,000</span></label>
           </fieldset>
           <div class="kv"><span>عملة الدفع</span><b>ريال سعودي</b></div>
+          <div class="kv"><span>طريقة الدفع</span><b id="plan3">—</b></div>
           <div class="f" style="margin-top:1.2rem">
             <label class="chk"><input type="checkbox" id="terms"> <span>قرأت الشروط وموافق عليها: الدفع مقابل التدريب والإشراف، وقبول البحث ونشره قرار المجلة.</span></label>
           </div>
-          <p class="err" id="err3" role="alert" hidden>لازم توافق على الشروط لتكمل.</p>
+          <p class="err" id="err3" role="alert" hidden>لازم توافق على الشروط حتى تكمل.</p>
           <div class="wiz-acts"><button class="btn" type="button" data-go="4" id="book">احجز مقعدي</button><button class="back" type="button" data-go="2">رجوع</button></div>
           <p class="sm mut" style="margin-top:1rem">نحجز مقعدك 48 ساعة من وصول رسالتك على واتساب.</p>
         </div>
 
         <div class="step" data-step="4">
           <h3 tabindex="-1">آخر خطوة: أرسل طلبك على واتساب</h3>
-          <p>ضغطة واحدة، وبيتبعت لنا طلبك كامل على واتساب مع رمز الحجز. الحجز يتأكد لما توصلنا الرسالة، وبنبعت لك بيانات التحويل هناك وبنستلم الإيصال.</p>
+          <p>بضغطة واحدة يوصلنا طلبك كاملاً على واتساب مع رمز الحجز. يتأكد الحجز عند وصول رسالتك، ونرسل لك بيانات التحويل هناك ونستلم منك الإيصال.</p>
           <p class="sm" style="margin-bottom:1.2rem;padding:.7rem .9rem;border:1px solid var(--accent);border-radius:2px">بيانات الحساب البنكي نرسلها فقط من رقمنا الرسمي <bdi dir="ltr" style="white-space:nowrap">+966 54 634 2131</bdi>. لو وصلتك بيانات تحويل من أي رقم آخر، لا تحوّل وراسلنا.</p>
           <div class="kv"><span>الباقة</span><b id="pkname4">شرح + نشر</b></div>
-          <div class="kv"><span>المبلغ</span><b id="amt">1,000 ريال</b></div>
+          <div class="kv"><span>إجمالي الباقة</span><b id="amt">1,000 ريال</b></div>
+          <div class="kv"><span>المطلوب الآن</span><b id="amt1">500 ريال</b></div>
+          <p class="sm mut" id="amt2" style="margin:-.3rem 0 .6rem">والدفعة الثانية 500 ريال عند تقديم البحث للمجلة.</p>
           <div class="kv"><span>رمز الحجز. اكتبه في ملاحظة التحويل</span><b id="code">—</b></div>
-          <p class="sm mut" style="margin-top:1rem">رسوم التحويل الدولي على المحوِّل. تأكد أن المبلغ يصل كاملاً. بنتحقق من التحويل خلال 48 ساعة.</p>
+          <p class="sm mut" style="margin-top:1rem">رسوم التحويل الدولي على المحوِّل. تأكد أن المبلغ يصل كاملاً. نتحقق من التحويل خلال 48 ساعة.</p>
           <div class="wiz-acts" style="margin-top:1.4rem">
             <a class="btn" id="wa" href="https://wa.me/966546342131" target="_blank" rel="noopener">أرسل طلبي على واتساب</a>
             <button class="back" type="button" data-go="3">رجوع</button>
           </div>
-          <p class="sm mut" id="sent" hidden style="margin-top:1rem">لو الواتساب مفتحش، ابعت نفس الرسالة على الرقم 966546342131 ومعاها رمز الحجز.</p>
+          <p class="sm mut" id="sent" hidden style="margin-top:1rem">إذا ما انفتح الواتساب، أرسل نفس الرسالة على الرقم 966546342131 مع رمز الحجز.</p>
         </div>
       </div>
     </div>
@@ -593,7 +620,8 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   d.body.classList.add('has-bar');
   sync();
 
-  var PKG={basic:{n:'شرح فقط',p:'800'},pub:{n:'شرح + نشر',p:'1,000'},lead:{n:'إعداد القادة',p:'3,000'}};
+  var PKG={basic:{n:'شرح فقط',p:'800',h:''},pub:{n:'شرح + نشر',p:'1,000',h:'500'},lead:{n:'إعداد القادة',p:'3,000',h:'1,500'}};
+  function planText(k){ return PKG[k].h ? 'دفعتان: '+PKG[k].h+' ريال عند الانضمام، و'+PKG[k].h+' ريال عند تقديم البحث للمجلة' : 'دفعة واحدة: '+PKG[k].p+' ريال عند الانضمام' }
   var T={1:'عرّفنا بوضعك',2:'بياناتك',3:'الباقة والموافقة',4:'أرسل على واتساب'};
   var cur=1, pkg='pub', code='';
   var wiz=d.getElementById('wiz'), nEl=d.getElementById('n'), tEl=d.getElementById('wt'), bar=d.getElementById('bar');
@@ -623,10 +651,13 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   }
   function fill4(){
       codeEl.textContent=code; pkname4.textContent=PKG[pkg].n; amt.textContent=PKG[pkg].p+' ريال';
+      d.getElementById('amt1').textContent=(PKG[pkg].h||PKG[pkg].p)+' ريال';
+      var a2=d.getElementById('amt2'); a2.hidden=!PKG[pkg].h; a2.textContent=PKG[pkg].h?'والدفعة الثانية '+PKG[pkg].h+' ريال عند تقديم البحث للمجلة.':'';
       var m='طلب حجز مقعد — MetaAid'+
         '\nالاسم: '+val('f-name')+
         '\nالتخصص: '+val('f-spec')+
         '\nالباقة: '+PKG[pkg].n+' — '+PKG[pkg].p+' ريال'+
+        '\nطريقة الدفع: '+planText(pkg)+
         '\nرمز الحجز: '+code+
         '\nالتقديم على البورد: '+sel('sel-board')+
         '\nالوضع البحثي: '+sel('sel-research')+
@@ -648,6 +679,7 @@ body.has-bar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
     [].forEach.call(d.querySelectorAll('#pk label'),function(l){ l.classList.toggle('sel',l.dataset.p===p) });
     chip.textContent='الباقة المختارة: '+PKG[p].n+' — '+PKG[p].p+' ريال. تقدر تغيّرها في الخطوة 3.';
     chip.hidden=false;
+    d.getElementById('plan3').textContent=planText(p);
     if(cur===4){ fill4() }
   }
   [].forEach.call(d.querySelectorAll('#pk input[name="pkg"]'),function(r){ r.addEventListener('change',function(){ setPkg(r.value) }) });
